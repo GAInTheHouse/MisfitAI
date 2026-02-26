@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Wardrobe Planner - Connect Google Calendar + Weather + Wardrobe for daily outfit suggestions. Weather-smart, wardrobe-aware outfit recommendations.">
+    <meta name="keywords" content="wardrobe planner, outfit suggestions, weather smart dressing, calendar integration, daily outfit planner">
+    <meta name="author" content="MisfitAI">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Wardrobe Planner - One less decision every morning">
+    <meta property="og:description" content="Wardrobe Planner looks at your calendar, checks the weather, and suggests exactly what to wear.">
+    <meta property="og:type" content="website">
+    <title>Wardrobe Planner | Weather-Smart Outfit Suggestions</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --accent-primary: #1e40af;
+            --accent-secondary: #3b82f6;
+            --accent-green: #10b981;
+            --accent-green-dark: #059669;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --transition-fast: 0.15s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --navbar-bg: rgba(248, 250, 252, 0.85);
+            --hero-gradient: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 40%, #f1f5f9 100%);
+            --hero-glow-1: rgba(59, 130, 246, 0.06);
+            --hero-glow-2: rgba(16, 185, 129, 0.05);
+            --accordion-hover: #f1f5f9;
+            --outfit-option-hover: #eef2f7;
+            --feature-icon-bg: linear-gradient(135deg, rgba(30, 64, 175, 0.08), rgba(59, 130, 246, 0.08));
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --white: #1e293b;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.6);
+            --navbar-bg: rgba(15, 23, 42, 0.85);
+            --hero-gradient: linear-gradient(145deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+            --hero-glow-1: rgba(59, 130, 246, 0.1);
+            --hero-glow-2: rgba(16, 185, 129, 0.08);
+            --accordion-hover: #1e293b;
+            --outfit-option-hover: #334155;
+            --feature-icon-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(30, 64, 175, 0.2));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-base), color var(--transition-base);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text-primary);
+            transition: color var(--transition-base);
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: clamp(1.125rem, 2vw, 1.375rem);
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            transition: color var(--transition-base);
+        }
+
+        a {
+            color: var(--accent-secondary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 5rem 0;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.875rem 0;
+            transition: all var(--transition-base);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo:hover {
+            color: var(--accent-secondary);
+        }
+
+        .nav-logo svg {
+            transition: color var(--transition-base);
+        }
+
+        [data-theme="dark"] .nav-logo svg {
+            color: var(--accent-secondary);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        @media (min-width: 640px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-base);
+            color: var(--text-secondary);
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-secondary);
+            color: var(--accent-primary);
+        }
+
+        .theme-toggle svg {
+            width: 22px;
+            height: 22px;
+            transition: transform var(--transition-base), opacity var(--transition-base);
+        }
+
+        .theme-toggle .sun-icon {
+            position: absolute;
+            opacity: 0;
+            transform: rotate(-90deg) scale(0.5);
+        }
+
+        .theme-toggle .moon-icon {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+
+        [data-theme="dark"] .theme-toggle .sun-icon {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+
+        [data-theme="dark"] .theme-toggle .moon-icon {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+
+        /* SVG Icons */
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-md { width: 24px; height: 24px; }
+        .icon-lg { width: 32px; height: 32px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            min-height: 48px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-base);
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 480px) {
+            .btn { width: 100%; justify-content: center; }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-green-dark));
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+        }
+
+        .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--accent-primary);
+            border: 2px solid var(--accent-secondary);
+        }
+
+        [data-theme="dark"] .btn-secondary {
+            background: var(--bg-secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-secondary);
+            color: var(--white);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 0.75rem 1.25rem;
+            min-height: 44px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--accent-primary);
+            background: rgba(30, 64, 175, 0.05);
+        }
+
+        [data-theme="dark"] .btn-ghost:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Microcopy */
+        .microcopy {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+            transition: color var(--transition-base);
+        }
+
+        /* Section 1: Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--hero-gradient);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+            padding-bottom: 3rem;
+            transition: background var(--transition-base);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 70%;
+            height: 140%;
+            background: radial-gradient(ellipse, var(--hero-glow-1) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 50%;
+            height: 80%;
+            background: radial-gradient(ellipse, var(--hero-glow-2) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 720px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subheadline {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .hero .cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Section 2: Problem */
+        .problem { background: var(--bg-secondary); transition: background var(--transition-base); }
+
+        .problem .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .problem .container { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; }
+        }
+
+        .problem-content h2 { color: var(--accent-primary); margin-bottom: 1.5rem; }
+
+        .problem-visual {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transition: all var(--transition-base);
+        }
+
+        .problem-visual:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .problem-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-green));
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .problem-visual svg { width: 64px; height: 64px; margin-bottom: 1rem; opacity: 0.9; }
+        .problem-visual h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .problem-visual p { font-size: 0.9375rem; margin-bottom: 0; }
+
+        /* Section 3: Solution */
+        .solution { background: var(--bg-primary); transition: background var(--transition-base); }
+
+        .solution .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .solution .container { grid-template-columns: 1fr 1fr; gap: 4rem; }
+            .solution .container > div:first-child { order: 2; }
+        }
+
+        .solution-content h2 { color: var(--accent-primary); margin-bottom: 1.25rem; }
+
+        .solution-visual {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #1e3a8a 100%);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+        }
+
+        .solution-visual:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .solution-visual h4 { color: var(--white); font-size: 1rem; margin-bottom: 1rem; opacity: 0.9; font-weight: 500; }
+
+        .outfit-preview {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            transition: background var(--transition-fast);
+        }
+
+        .outfit-preview:hover { background: rgba(255, 255, 255, 0.18); }
+        .outfit-preview:last-child { margin-bottom: 0; }
+
+        .outfit-preview .label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.6;
+            margin-bottom: 0.375rem;
+            font-weight: 600;
+        }
+
+        .outfit-preview .items { font-size: 0.9375rem; line-height: 1.5; }
+        .outfit-preview .items svg { width: 16px; height: 16px; vertical-align: middle; margin-right: 0.25rem; opacity: 0.8; }
+
+        /* Section 4: What It Looks Like */
+        .showcase { background: var(--bg-secondary); transition: background var(--transition-base); }
+
+        .showcase-header { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+
+        .outfit-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .outfit-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+        @media (min-width: 640px) { .outfit-card { padding: 2rem; } }
+
+        .outfit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        .outfit-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color var(--transition-base);
+        }
+
+        .outfit-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .outfit-meta svg { width: 18px; height: 18px; opacity: 0.7; }
+
+        .outfit-option {
+            padding: 1.25rem;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            transition: background var(--transition-fast);
+        }
+
+        .outfit-option:hover { background: var(--outfit-option-hover); }
+        .outfit-option:last-child { margin-bottom: 0; }
+
+        .outfit-option h4 {
+            font-size: 0.9375rem;
+            margin-bottom: 0.625rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .outfit-option h4 .badge {
+            font-size: 0.625rem;
+            padding: 0.25rem 0.5rem;
+            background: var(--accent-green);
+            color: var(--white);
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .outfit-option ul { list-style: none; margin-bottom: 0.625rem; }
+
+        .outfit-option ul li {
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .outfit-option ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65rem;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-secondary);
+            border-radius: 50%;
+        }
+
+        .outfit-option .why {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 0;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.625rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-actions .btn { padding: 0.75rem 1.25rem; font-size: 0.875rem; min-height: 44px; }
+
+        @media (max-width: 640px) {
+            .quick-actions {
+                position: sticky;
+                bottom: 0.75rem;
+                background: var(--card-bg);
+                padding: 1rem;
+                margin: 1rem -0.5rem -0.5rem;
+                border-radius: var(--radius-lg);
+                box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+            }
+        }
+
+        /* Section 5: How It Works */
+        .how-it-works { background: var(--bg-primary); transition: background var(--transition-base); }
+
+        .how-header { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
+
+        .steps-container { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+
+        @media (min-width: 768px) {
+            .steps-container { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -0.875rem;
+            left: 1.5rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-card h3 { margin-top: 0.75rem; color: var(--accent-primary); font-size: 1.0625rem; }
+        .step-card p { font-size: 0.875rem; margin-bottom: 0; line-height: 1.65; }
+
+        .step-card .note {
+            margin-top: 0.75rem;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            transition: border-color var(--transition-base);
+        }
+
+        /* Section 6: Features */
+        .features { background: var(--bg-secondary); transition: background var(--transition-base); }
+
+        .features-header { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+
+        .features-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+
+        @media (min-width: 540px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-xs);
+            transition: all var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--feature-icon-bg);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            transition: background var(--transition-base);
+        }
+
+        .feature-icon svg { width: 22px; height: 22px; color: var(--accent-primary); }
+        .feature-card h4 { font-size: 0.9375rem; margin-bottom: 0.375rem; font-weight: 600; }
+        .feature-card p { font-size: 0.8125rem; margin-bottom: 0; line-height: 1.6; }
+
+        /* Section 7: Objections */
+        .objections { background: var(--bg-primary); transition: background var(--transition-base); }
+
+        .objections-header { text-align: center; max-width: 560px; margin: 0 auto 2.5rem; }
+
+        .accordion { max-width: 720px; margin: 0 auto; }
+
+        .accordion-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 0.875rem;
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .accordion-item:hover { box-shadow: var(--shadow-sm); }
+
+        .accordion-header {
+            width: 100%;
+            padding: 1.125rem 1.25rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: left;
+            transition: background var(--transition-fast);
+            gap: 1rem;
+        }
+
+        .accordion-header:hover { background: var(--accordion-hover); }
+
+        .accordion-header .icon {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-base);
+            color: var(--accent-secondary);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+        }
+
+        .accordion-header .icon svg { width: 14px; height: 14px; }
+
+        .accordion-item.active .accordion-header .icon {
+            transform: rotate(45deg);
+            background: var(--accent-secondary);
+            color: var(--white);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .accordion-item.active .accordion-content { max-height: 400px; }
+
+        .accordion-body { padding: 0 1.25rem 1.25rem; }
+
+        .accordion-body p { margin-bottom: 0.5rem; font-size: 0.9375rem; line-height: 1.7; }
+        .accordion-body p:last-child { margin-bottom: 0; }
+        .accordion-body .answer { color: var(--accent-primary); font-weight: 600; margin-bottom: 0.25rem; }
+
+        /* Section 8: Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #1e3a8a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -15%;
+            width: 55%;
+            height: 180%;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 40%;
+            height: 100%;
+            background: radial-gradient(ellipse, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta .container { position: relative; z-index: 1; }
+
+        .final-cta-content { text-align: center; max-width: 640px; margin: 0 auto; }
+
+        .final-cta h2 { color: var(--white); margin-bottom: 1rem; }
+
+        .final-cta p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.0625rem;
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            align-items: center;
+        }
+
+        @media (min-width: 480px) {
+            .cta-buttons { flex-direction: row; justify-content: center; }
+            .cta-buttons .btn { width: auto; }
+        }
+
+        .final-cta .btn-primary { background: var(--white); color: var(--accent-primary); }
+        .final-cta .btn-primary:hover { background: #f8fafc; transform: translateY(-2px) scale(1.02); }
+
+        .final-cta .btn-secondary {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.4);
+            color: var(--white);
+        }
+
+        .final-cta .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .final-cta .microcopy { color: rgba(255, 255, 255, 0.65); margin-top: 1.25rem; font-size: 0.8125rem; }
+
+        /* Section 9: Footer */
+        .footer { background: var(--bg-secondary); padding: 2.5rem 0; text-align: center; transition: background var(--transition-base); }
+
+        .footer-tagline {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.6;
+            transition: color var(--transition-base);
+        }
+
+        .footer-tagline span { color: var(--accent-primary); font-weight: 700; }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(28px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* Utility classes */
+        .text-center { text-align: center; }
+        .mb-0 { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <a href="#" class="nav-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/>
+                    </svg>
+                    misfitAI
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#objections">FAQ</a></li>
+                <li><a href="#final-cta">Get Started</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>One less decision every morning.</h1>
+                <p class="subheadline">Wardrobe Planner looks at your calendar, checks the weather, and suggests exactly what to wear — using what you already own, so you show up looking effortless.</p>
+                <div class="cta-group">
+                    <a href="#final-cta" class="btn btn-primary">Connect Your Google Calendar — Start Free</a>
+                    <p class="microcopy">No credit card required · $1.99/mo after your free start · Cancel anytime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Problem -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <div class="problem-content fade-in-left">
+                <h2>You don't need more clothes. You need outfits that actually go together.</h2>
+                <p>Your closet is full of pieces you like, but you never know what actually goes together.</p>
+                <p>So you default to the same "safe" outfit because you don't have time to think through what fits the day: the meeting, the weather, the vibe, and what's actually clean and in your closet.</p>
+                <p>And when something higher-stakes hits (a presentation, a date, a dinner, a travel day), you end up second-guessing: "Does this look intentional, or just… random?"</p>
+                <p>Wardrobe Planner turns your calendar + forecast + wardrobe into a small set of outfit options that make sense for your real day.</p>
+            </div>
+            <div class="problem-visual fade-in-right">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="16" width="48" height="36" rx="4" stroke="#3b82f6" stroke-width="2"/>
+                    <path d="M8 24H56" stroke="#3b82f6" stroke-width="2"/>
+                    <path d="M20 34H44" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M20 42H38" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="48" cy="20" r="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                    <path d="M45 20H51M48 17V23" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>Your closet is full of options...</h3>
+                <p>But figuring out what goes together takes mental energy you don't have at 7am.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Solution -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <div class="solution-content fade-in-left">
+                <h2>Get dressed like it's already been decided.</h2>
+                <p>Wardrobe Planner connects your Google Calendar and local weather to suggest complete, ready-to-wear outfits for your actual day.</p>
+                <p>Not a fashion editorial. Not a generic mood board. A clear outfit for a client meeting at 2pm and drinks at 7pm, matched to the 42° forecast and what you already own.</p>
+                <p>And if what you own doesn't really work together? We'll tell you — and show you the smallest changes that unlock the most new outfits.</p>
+            </div>
+            <div class="solution-visual fade-in-right">
+                <h4>Tomorrow's Outfit</h4>
+                <div class="outfit-preview">
+                    <div class="label">Weather</div>
+                    <div class="items">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 110-14c3.13 0 5.77 2.06 6.66 4.9A5.5 5.5 0 1117.5 19z"/>
+                        </svg>
+                        42°F and rainy
+                    </div>
+                </div>
+                <div class="outfit-preview">
+                    <div class="label">Events</div>
+                    <div class="items">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        10am meeting · 6pm dinner
+                    </div>
+                </div>
+                <div class="outfit-preview">
+                    <div class="label">Suggested</div>
+                    <div class="items">Dark jeans + knit sweater + waterproof coat + clean sneakers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: What It Looks Like -->
+    <section class="showcase" id="showcase">
+        <div class="container">
+            <div class="showcase-header fade-in">
+                <h2>Here's what you get in the morning.</h2>
+            </div>
+            
+            <div class="outfit-card fade-in">
+                <div class="outfit-meta">
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 110-14c3.13 0 5.77 2.06 6.66 4.9A5.5 5.5 0 1117.5 19z"/>
+                        </svg>
+                        Today: 42° and raining
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        10am meeting · 6pm dinner
+                    </span>
+                </div>
+                
+                <div class="outfit-option">
+                    <h4>Option A (more polished) <span class="badge">Recommended</span></h4>
+                    <ul><li>Dark jeans + knit sweater + waterproof coat + clean sneakers</li></ul>
+                    <p class="why">Why: Meeting-appropriate + weather-proof + comfortable walking</p>
+                </div>
+                
+                <div class="outfit-option">
+                    <h4>Option B (more relaxed)</h4>
+                    <ul><li>Straight-leg pants + hoodie + light jacket + boots</li></ul>
+                    <p class="why">Why: Dinner vibe without looking like you rolled out of bed</p>
+                </div>
+                
+                <div class="quick-actions">
+                    <button class="btn btn-primary">Accept</button>
+                    <button class="btn btn-secondary">Swap one piece</button>
+                    <button class="btn btn-ghost">Hide this option</button>
+                </div>
+            </div>
+            
+            <p class="text-center fade-in" style="color: var(--text-muted); font-size: 0.875rem; max-width: 560px; margin: 0 auto;">The app learns from what you accept, swap, and ignore — so it gets sharper without you doing a big setup project.</p>
+        </div>
+    </section>
+
+    <!-- Section 5: How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="how-header fade-in">
+                <h2>Set up fast. Get better outfits all week.</h2>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-card fade-in">
+                    <span class="step-number">1</span>
+                    <h3>Connect your calendar</h3>
+                    <p>Link your Google Calendar once. Wardrobe Planner reads your upcoming events and timing so it knows what kind of day you're having before you even open your closet.</p>
+                </div>
+                
+                <div class="step-card fade-in">
+                    <span class="step-number">2</span>
+                    <h3>Set your baseline (2 min)</h3>
+                    <p>Start with your go-to pieces, what you avoid, your vibe, and comfort constraints. No full closet scan required.</p>
+                    <p class="note">Optional: Quick closet scan with your phone for better suggestions.</p>
+                </div>
+                
+                <div class="step-card fade-in">
+                    <span class="step-number">3</span>
+                    <h3>Pick and move on</h3>
+                    <p>Each morning you get a few suggestions matched to your day. Accept, swap one piece, or skip entirely.</p>
+                    <p class="note">You're always in control — we just remove the mental overhead.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="features-header fade-in">
+                <h2>Built around your closet, not a fantasy wardrobe.</h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/>
+                        </svg>
+                    </div>
+                    <h4>Use more of what you own</h4>
+                    <p>You'll start pulling out items you forgot you had.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 110-14c3.13 0 5.77 2.06 6.66 4.9A5.5 5.5 0 1117.5 19z"/>
+                        </svg>
+                    </div>
+                    <h4>Weather-smart</h4>
+                    <p>Suggestions account for today's forecast, not just the season.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h4>Event-matched</h4>
+                    <p>A casual day and a higher-stakes meeting get different picks.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h4>One clear outfit</h4>
+                    <p>We don't flood you with options. We give you a confident pick.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                        </svg>
+                    </div>
+                    <h4>Always adjustable</h4>
+                    <p>Accept it, tweak it, or ignore it. It's a starting point, not a command.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1010 10 4 4 0 01-5-5 4 4 0 01-5-5"/>
+                            <path d="M8.5 8.5v.01"/>
+                            <path d="M16 15.5v.01"/>
+                            <path d="M12 12v.01"/>
+                            <path d="M11 17v.01"/>
+                            <path d="M7 14v.01"/>
+                        </svg>
+                    </div>
+                    <h4>Learns your style</h4>
+                    <p>The more you use it, the better it understands what you like.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Objections -->
+    <section class="objections" id="objections">
+        <div class="container">
+            <div class="objections-header fade-in">
+                <h2>You might be wondering...</h2>
+            </div>
+            
+            <div class="accordion">
+                <div class="accordion-item fade-in">
+                    <button class="accordion-header">
+                        <span>Do I have to photograph my entire wardrobe to get started?</span>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p class="answer">A: No.</p>
+                            <p>You can start from just your go-to pieces + preferences. If you want better suggestions, you can do a quick closet scan later.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item fade-in">
+                    <button class="accordion-header">
+                        <span>What if my wardrobe doesn't really work together?</span>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p class="answer">A: That's common.</p>
+                            <p>Wardrobe Planner will still give you the best options from what you have — and show you what's missing when the closet can't support the day you're dressing for. Over time, you'll see which 1–2 additions unlock the most new outfits.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item fade-in">
+                    <button class="accordion-header">
+                        <span>What exactly do you read from my Google Calendar?</span>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p class="answer">A: Event titles and timing only.</p>
+                            <p>We read event titles and timing so we can match outfits to the type of day you're having. We don't need your invitees, notes, or attachments.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item fade-in">
+                    <button class="accordion-header">
+                        <span>What if I want to make my own call on what to wear?</span>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p class="answer">A: You always do.</p>
+                            <p>Every suggestion is optional — accept it, swap one piece, or ignore it entirely. Wardrobe Planner is guidance, not a command.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item fade-in">
+                    <button class="accordion-header">
+                        <span>Is this actually free?</span>
+                        <span class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p class="answer">A: Yes to start.</p>
+                            <p>No credit card needed. If you decide to keep it after your free start, it's $1.99/mo. Cancel anytime before you pay.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Final CTA -->
+    <section class="final-cta" id="final-cta">
+        <div class="container">
+            <div class="final-cta-content fade-in">
+                <h2>Get dressed with less effort, starting tomorrow.</h2>
+                <p>Connect your Google Calendar, set your baseline in minutes, and wake up to outfits that already make sense for your day.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">Start Free (No Card)</a>
+                    <a href="#showcase" class="btn btn-secondary">See What It Looks Like</a>
+                </div>
+                <p class="microcopy">No credit card required · $1.99/mo after free start · Works with your existing wardrobe</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-tagline"><span>Wardrobe Planner</span> — Weather-smart, wardrobe-aware, and built around what you already own.</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('themeToggle');
+            const html = document.documentElement;
+            
+            // Check for saved theme preference or default to light
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                html.setAttribute('data-theme', 'dark');
+            }
+
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                if (newTheme === 'dark') {
+                    html.setAttribute('data-theme', 'dark');
+                } else {
+                    html.removeAttribute('data-theme');
+                }
+                
+                localStorage.setItem('theme', newTheme);
+            });
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const parent = entry.target.closest('.features-grid, .steps-container');
+                        const delay = parent 
+                            ? Array.from(parent.children).indexOf(entry.target) * 80 
+                            : 0;
+                        
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, Math.min(delay, 240));
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Accordion functionality
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const item = this.parentElement;
+                    const isActive = item.classList.contains('active');
+                    
+                    document.querySelectorAll('.accordion-item').forEach(accItem => {
+                        accItem.classList.remove('active');
+                    });
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href.length > 1) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const navHeight = document.querySelector('.navbar').offsetHeight;
+                            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // Navbar scroll effect
+            const navbar = document.querySelector('.navbar');
+            
+            function handleScroll() {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll();
+
+        })();
+    </script>
+</body>
+</html>
+
