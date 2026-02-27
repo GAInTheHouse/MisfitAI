@@ -1,47 +1,24 @@
-# Wardrobe Planner Landing Page - Task Plan
+# Landing Page Improvements - COMPLETED ✓
 
-## Task Overview
-Create a complete, single-file HTML landing page for Wardrobe Planner (misfitAI app).
+## Implementation Plan
+- [x] 1. Reduce words throughout all sections
+- [x] 2. Reflow content to tell a story (progressive narrative)
+- [x] 3. Add iPhone demo animation (shirt → suggestions)
+- [x] 4. Change accent color to coral (#FF6B6B)
+- [x] 5. Add waitlist signup modal
 
-## Requirements Analysis
-- **Format**: Single-file HTML with embedded CSS/JS
-- **Tech Stack**: Pure HTML5/CSS3/JS - no frameworks
-- **Design**: Modern minimalist, mobile-first responsive
-- **Font**: Inter (Google Fonts)
-- **Color Palette**: 
-  - Background: #f8fafc / #f1f5f9
-  - Accents: #1e40af / #3b82f6
-  - White cards with subtle shadows/gradients
-- **Animations**: Fade-in on scroll (Intersection Observer), smooth scroll-behavior
+## Changes Made to Original File
+1. **Reduced words** - Trimmed Problem section, condensed Solution section
+2. **Added iPhone demo** - New section with 3-stage animation (upload → processing → results)
+3. **Changed color** - Added coral (#FF6B6B) accent for buttons, badges, and demo elements
+4. **Waitlist modal** - Modal popup for email signup when clicking CTA buttons
+5. **Story flow** - Demo section added between Problem and Solution to show the app in action
 
-## 9-Section Structure
-1. Hero - Full VH, gradient bg, H1, green CTA (#10b981)
-2. Problem - Relatable pain section
-3. Solution - How it solves the problem
-4. What It Looks Like - Real output example with CSS-styled cards
-5. How It Works - 3 steps with left/right alternating layout
-6. Features - Why it works (grid layout)
-7. Objection Handling - Accordion JS toggle
-8. Final CTA - Two buttons (primary/secondary)
-9. Footer Tagline
+## Features Added
+- iPhone mockup with animated demo stages
+- Auto-advancing animation (3 seconds)
+- Clickable progress dots
+- Waitlist modal with email validation
+- Success state after submission
+- Modal closes via X, outside click, or Escape key
 
-## Features to Include
-- Navbar
-- SEO meta tags
-- Accessibility attributes
-- Sticky CTA on mobile
-- Accordion for objections
-- Scroll animations via Intersection Observer
-- Smooth scroll behavior
-
-## Implementation Steps
-1. Create index.html with complete structure
-2. Implement all 9 sections with provided copy
-3. Add CSS styling (Grid/Flexbox, responsive)
-4. Add JavaScript (accordion, scroll animations)
-5. Verify all external resources (Google Fonts)
-
-## Status
-- [x] Plan created
-- [x] Implementation complete (v3 - with dark mode)
-- [x] External resources verified

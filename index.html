@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Wardrobe Planner - Connect Google Calendar + Weather + Wardrobe for daily outfit suggestions. Weather-smart, wardrobe-aware outfit recommendations.">
-    <meta name="keywords" content="wardrobe planner, outfit suggestions, weather smart dressing, calendar integration, daily outfit planner">
+    <meta name="description" content="MisfitAI - Connect Google Calendar + Weather + Wardrobe for daily outfit suggestions. Weather-smart, wardrobe-aware outfit recommendations.">
+    <meta name="keywords" content="misfitAI, outfit suggestions, weather smart dressing, calendar integration, daily outfit planner">
     <meta name="author" content="MisfitAI">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Wardrobe Planner - One less decision every morning">
-    <meta property="og:description" content="Wardrobe Planner looks at your calendar, checks the weather, and suggests exactly what to wear.">
+    <meta property="og:title" content="MisfitAI - One less decision every morning">
+    <meta property="og:description" content="MisfitAI looks at your calendar, checks the weather, and suggests exactly what to wear.">
     <meta property="og:type" content="website">
-    <title>Wardrobe Planner | Weather-Smart Outfit Suggestions</title>
+    <title>MisfitAI | Weather-Smart Outfit Suggestions</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -841,6 +841,292 @@
             overflow: hidden;
         }
 
+        /* iPhone Demo Animation */
+        .demo-section {
+            background: var(--bg-secondary);
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .demo-section h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-section .demo-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .iphone-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .iphone-mockup {
+            width: 280px;
+            height: 560px;
+            background: #1a1a1a;
+            border-radius: 36px;
+            padding: 10px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 24px;
+            background: #1a1a1a;
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        /* Dynamic Island */
+        .dynamic-island {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 28px;
+            background: #000000;
+            border-radius: 16px;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+
+        .dynamic-island::before,
+        .dynamic-island::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #1a1a1a;
+        }
+
+        .demo-stage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .demo-stage.active { opacity: 1; }
+
+        .stage-upload {
+            background: linear-gradient(135deg, #000000 0%, #333333 100%);
+        }
+
+        .upload-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .upload-icon svg { width: 32px; height: 32px; color: white; }
+        .stage-upload h3 { color: white; font-size: 1rem; margin-bottom: 0.5rem; }
+        .stage-upload p { color: rgba(255,255,255,0.8); font-size: 0.75rem; }
+
+        .stage-processing { background: var(--white); }
+
+        .processing-dots {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .processing-dot {
+            width: 10px;
+            height: 10px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .processing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .processing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .stage-processing h3 { color: var(--text-primary); font-size: 1rem; margin-bottom: 0.5rem; }
+        .stage-processing p { color: var(--text-muted); font-size: 0.75rem; }
+
+        .stage-results { background: var(--white); padding-top: 40px; }
+
+        .result-item {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 12px;
+            width: 90%;
+            margin: 0 auto 8px;
+            text-align: left;
+        }
+
+        .result-item.recommended {
+            border: 2px solid #FF6B6B;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .result-label {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .result-text {
+            font-size: 0.75rem;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: #FF6B6B;
+            color: white;
+            font-size: 0.5rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 6px;
+            font-weight: 600;
+        }
+
+        .demo-progress {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active { background: #FF6B6B; transform: scale(1.3); }
+
+        /* Waitlist Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal { transform: translateY(0); }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal h3 { font-size: 1.375rem; margin-bottom: 0.5rem; }
+        .modal p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 0.9375rem; }
+
+        .modal-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .modal-input:focus { outline: none; border-color: #FF6B6B; }
+
+        .modal .btn { width: 100%; background: #FF6B6B; }
+
+        .modal-success { display: none; }
+        .modal-success.active { display: block; }
+        .modal-form.hidden { display: none; }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            background: #d4edda;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .success-icon svg { width: 28px; height: 28px; color: #28a745; }
+
         .final-cta::before {
             content: '';
             position: absolute;
@@ -990,7 +1276,7 @@
         <div class="container">
             <div class="hero-content">
                 <h1>One less decision every morning.</h1>
-                <p class="subheadline">Wardrobe Planner looks at your calendar, checks the weather, and suggests exactly what to wear — using what you already own, so you show up looking effortless.</p>
+                <p class="subheadline">MisfitAI looks at your calendar, checks the weather, and suggests exactly what to wear — using what you already own, so you show up looking effortless.</p>
                 <div class="cta-group">
                     <a href="#final-cta" class="btn btn-primary">Connect Your Google Calendar — Start Free</a>
                     <p class="microcopy">No credit card required · $1.99/mo after your free start · Cancel anytime</p>
@@ -1005,9 +1291,7 @@
             <div class="problem-content fade-in-left">
                 <h2>You don't need more clothes. You need outfits that actually go together.</h2>
                 <p>Your closet is full of pieces you like, but you never know what actually goes together.</p>
-                <p>So you default to the same "safe" outfit because you don't have time to think through what fits the day: the meeting, the weather, the vibe, and what's actually clean and in your closet.</p>
-                <p>And when something higher-stakes hits (a presentation, a date, a dinner, a travel day), you end up second-guessing: "Does this look intentional, or just… random?"</p>
-                <p>Wardrobe Planner turns your calendar + forecast + wardrobe into a small set of outfit options that make sense for your real day.</p>
+                <p>So you default to the same "safe" outfit because you don't have time to think through what fits the day.</p>
             </div>
             <div class="problem-visual fade-in-right">
                 <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1024,12 +1308,71 @@
         </div>
     </section>
 
+    <!-- iPhone Demo Section -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <h2>See it in action</h2>
+            <p class="demo-subtitle">Upload a photo → Get styled → Look great</p>
+            
+            <div class="iphone-container">
+                <div class="iphone-mockup">
+                    <div class="iphone-screen">
+                        <!-- Dynamic Island -->
+                        <div class="dynamic-island"></div>
+                        
+                        <!-- Stage 1: Upload -->
+                        <div class="demo-stage stage-upload active" data-stage="1">
+                            <div class="upload-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                            </div>
+                            <h3>Upload your item</h3>
+                            <p>Take a photo of anything</p>
+                        </div>
+                        
+                        <!-- Stage 2: Processing -->
+                        <div class="demo-stage stage-processing" data-stage="2">
+                            <div class="processing-dots">
+                                <div class="processing-dot"></div>
+                                <div class="processing-dot"></div>
+                                <div class="processing-dot"></div>
+                            </div>
+                            <h3>AI is styling you</h3>
+                            <p>Analyzing your item + weather</p>
+                        </div>
+                        
+                        <!-- Stage 3: Results -->
+                        <div class="demo-stage stage-results" data-stage="3">
+                            <div class="result-item recommended">
+                                <div class="result-label">Best Match <span class="result-badge">Perfect</span></div>
+                                <div class="result-text">Dark jeans + white tee + leather jacket</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Alternative</div>
+                                <div class="result-text">Chinos + navy sweater</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-progress">
+                <div class="progress-dot active" data-goto="1"></div>
+                <div class="progress-dot" data-goto="2"></div>
+                <div class="progress-dot" data-goto="3"></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Section 3: Solution -->
     <section class="solution" id="solution">
         <div class="container">
             <div class="solution-content fade-in-left">
                 <h2>Get dressed like it's already been decided.</h2>
-                <p>Wardrobe Planner connects your Google Calendar and local weather to suggest complete, ready-to-wear outfits for your actual day.</p>
+                <p>MisfitAI connects your Google Calendar and local weather to suggest complete, ready-to-wear outfits for your actual day.</p>
                 <p>Not a fashion editorial. Not a generic mood board. A clear outfit for a client meeting at 2pm and drinks at 7pm, matched to the 42° forecast and what you already own.</p>
                 <p>And if what you own doesn't really work together? We'll tell you — and show you the smallest changes that unlock the most new outfits.</p>
             </div>
@@ -1124,7 +1467,7 @@
                 <div class="step-card fade-in">
                     <span class="step-number">1</span>
                     <h3>Connect your calendar</h3>
-                    <p>Link your Google Calendar once. Wardrobe Planner reads your upcoming events and timing so it knows what kind of day you're having before you even open your closet.</p>
+                    <p>Link your Google Calendar once. MisfitAI reads your upcoming events and timing so it knows what kind of day you're having before you even open your closet.</p>
                 </div>
                 
                 <div class="step-card fade-in">
@@ -1264,7 +1607,7 @@
                     <div class="accordion-content">
                         <div class="accordion-body">
                             <p class="answer">A: That's common.</p>
-                            <p>Wardrobe Planner will still give you the best options from what you have — and show you what's missing when the closet can't support the day you're dressing for. Over time, you'll see which 1–2 additions unlock the most new outfits.</p>
+                            <p>MisfitAI will still give you the best options from what you have — and show you what's missing when the closet can't support the day you're dressing for. Over time, you'll see which 1–2 additions unlock the most new outfits.</p>
                         </div>
                     </div>
                 </div>
@@ -1300,7 +1643,7 @@
                     <div class="accordion-content">
                         <div class="accordion-body">
                             <p class="answer">A: You always do.</p>
-                            <p>Every suggestion is optional — accept it, swap one piece, or ignore it entirely. Wardrobe Planner is guidance, not a command.</p>
+                            <p>Every suggestion is optional — accept it, swap one piece, or ignore it entirely. MisfitAI is guidance, not a command.</p>
                         </div>
                     </div>
                 </div>
@@ -1341,12 +1684,40 @@
         </div>
     </section>
 
-    <!-- Section 9: Footer -->
+    <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <p class="footer-tagline"><span>Wardrobe Planner</span> — Weather-smart, wardrobe-aware, and built around what you already own.</p>
+            <p class="footer-tagline"><span>MisfitAI</span> — Weather-smart, wardrobe-aware, and built around what you already own.</p>
         </div>
     </footer>
+
+    <!-- Waitlist Modal -->
+    <div class="modal-overlay" id="waitlistModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            
+            <div class="modal-form" id="modalForm">
+                <h3>Join the Waitlist</h3>
+                <p>Be the first to know when we launch. Early members get exclusive pricing.</p>
+                <input type="email" class="modal-input" placeholder="Enter your email" id="emailInput" required>
+                <button class="btn btn-primary" id="submitBtn">Join Now</button>
+            </div>
+            
+            <div class="modal-success" id="modalSuccess">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                </div>
+                <h3>You're on the list!</h3>
+                <p>We'll email you as soon as we're ready.</p>
+            </div>
+        </div>
+    </div>
 
     <script>
         (function() {
@@ -1377,6 +1748,96 @@
                 localStorage.setItem('theme', newTheme);
             });
 
+            // ===== iPhone Demo Animation =====
+            let currentStage = 1;
+            const totalStages = 3;
+            
+            function showStage(stage) {
+                document.querySelectorAll('.demo-stage').forEach(s => s.classList.remove('active'));
+                document.querySelector(`.demo-stage[data-stage="${stage}"]`).classList.add('active');
+                
+                document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i + 1 === stage);
+                });
+                
+                currentStage = stage;
+            }
+            
+            // Auto-advance demo every 3 seconds
+            setInterval(() => {
+                const nextStage = currentStage % totalStages + 1;
+                showStage(nextStage);
+            }, 3000);
+            
+            // Manual controls
+            document.querySelectorAll('.progress-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showStage(parseInt(dot.dataset.goto));
+                });
+            });
+
+            // ===== Waitlist Modal =====
+            const modal = document.getElementById('waitlistModal');
+            const modalForm = document.getElementById('modalForm');
+            const modalSuccess = document.getElementById('modalSuccess');
+            const modalClose = document.getElementById('modalClose');
+            const emailInput = document.getElementById('emailInput');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            function openModal() {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                // Reset after delay
+                setTimeout(() => {
+                    modalForm.classList.remove('hidden');
+                    modalSuccess.classList.remove('active');
+                    emailInput.value = '';
+                }, 300);
+            }
+            
+            // Open modal on button clicks
+            document.querySelectorAll('.btn-primary[href="#"], .btn-primary[href="#final-cta"]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openModal();
+                });
+            });
+            
+            // Also open on any .btn-primary inside cta-group or cta-buttons
+            document.querySelectorAll('.cta-group .btn-primary, .cta-buttons .btn-primary').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openModal();
+                });
+            });
+            
+            modalClose.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            
+            submitBtn.addEventListener('click', () => {
+                if (emailInput.value && emailInput.value.includes('@')) {
+                    modalForm.classList.add('hidden');
+                    modalSuccess.classList.add('active');
+                    console.log('Email submitted:', emailInput.value);
+                } else {
+                    emailInput.style.borderColor = '#FF6B6B';
+                }
+            });
+            
+            // Close on escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            // ===== Existing Functionality =====
+            
             // Intersection Observer for fade-in animations
             const observerOptions = {
                 root: null,
@@ -1419,26 +1880,6 @@
                     
                     if (!isActive) {
                         item.classList.add('active');
-                    }
-                });
-            });
-
-            // Smooth scroll for navigation links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    const href = this.getAttribute('href');
-                    if (href && href.length > 1) {
-                        e.preventDefault();
-                        const target = document.querySelector(href);
-                        if (target) {
-                            const navHeight = document.querySelector('.navbar').offsetHeight;
-                            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
-                            
-                            window.scrollTo({
-                                top: targetPosition,
-                                behavior: 'smooth'
-                            });
-                        }
                     }
                 });
             });
